@@ -307,62 +307,9 @@ fadetbl:                 ; each color, one step darker
     !byte $00, $0f, $09, $0c, $0b, $0b, $00, $08
     !byte $02, $00, $02, $00, $0b, $05, $06, $0c
 
-; ---- the custom tiles ----
-tile_gfx:                ; CH_WALL: sandstone blocks, dark mortar
-    !byte %11111111
-    !byte %11110111
-    !byte %11110111
-    !byte %00000000
-    !byte %11111111
-    !byte %01111111
-    !byte %01111111
-    !byte %00000000
-                         ; CH_POST: a bolted plate
-    !byte %11111111
-    !byte %10000001
-    !byte %10111101
-    !byte %10100101
-    !byte %10100101
-    !byte %10111101
-    !byte %10000001
-    !byte %11111111
-
-portal_gfx:              ; CH_EXIT frame 0: closed
-    !byte %00000000
-    !byte %00011000
-    !byte %00111100
-    !byte %01100110
-    !byte %01100110
-    !byte %00111100
-    !byte %00011000
-    !byte %00000000
-                         ; frame 1: opening
-    !byte %00011000
-    !byte %00111100
-    !byte %01100110
-    !byte %11000011
-    !byte %11000011
-    !byte %01100110
-    !byte %00111100
-    !byte %00011000
-                         ; frame 2: wide open, sparkling
-    !byte %00111100
-    !byte %01100110
-    !byte %11011011
-    !byte %10111101
-    !byte %10111101
-    !byte %11011011
-    !byte %01100110
-    !byte %00111100
-                         ; frame 3: closing again
-    !byte %00011000
-    !byte %00111100
-    !byte %01100110
-    !byte %11000011
-    !byte %11000011
-    !byte %01100110
-    !byte %00111100
-    !byte %00011000
+; ---- the custom tiles (assets_src/*.aseprite, exported by WarpEngine Paint) ----
+!source "gfx/tile_gfx.asm"    ; CH_WALL: sandstone blocks, CH_POST: a bolted plate
+!source "gfx/portal_gfx.asm"  ; CH_EXIT frames 0-3: closed, opening, open, closing
 
 barmask:                 ; bar cell fills, 1-7 pixels
     !byte $80, $c0, $e0, $f0, $f8, $fc, $fe
@@ -388,98 +335,15 @@ fadehalf: !byte 0        ; which color RAM half is next
 
 !if (fadevec & 255) = 255 { !error "fadevec must not straddle a page" }
 
-; ---- sprite shapes: 8x8 art in the top-left of each block ----
+; ---- sprite shapes: 8x8 art in the top-left of each 64-byte block;
+; drawn in assets_src/*.aseprite, exported by WarpEngine Paint ----
 !align 63, 0
-spr_run0:                ; the runner: a bright-eyed ball...
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %11011011, 0, 0
-    !byte %11111111, 0, 0
-    !byte %11111111, 0, 0
-    !byte %11111111, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !fill 40, 0
-spr_run1:                ; ...that bobs as it goes
-    !byte %00000000, 0, 0
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %11011011, 0, 0
-    !byte %11111111, 0, 0
-    !byte %11111111, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !fill 40, 0
-spr_shot0:               ; the bullet
-    !byte %00000000, 0, 0
-    !byte %00000000, 0, 0
-    !byte %00011000, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00011000, 0, 0
-    !byte %00000000, 0, 0
-    !byte %00000000, 0, 0
-    !fill 40, 0
-spr_cur0:                ; the corner cursor: four brackets
-    !byte %11100111, 0, 0
-    !byte %10000001, 0, 0
-    !byte %10000001, 0, 0
-    !byte %00000000, 0, 0
-    !byte %00000000, 0, 0
-    !byte %10000001, 0, 0
-    !byte %10000001, 0, 0
-    !byte %11100111, 0, 0
-    !fill 40, 0
-spr_sting0:              ; the scorpion's venom sting: a drop
-    !byte %00000000, 0, 0
-    !byte %00011000, 0, 0
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00011000, 0, 0
-    !byte %00000000, 0, 0
-    !byte %00000000, 0, 0
-    !fill 40, 0
-spr_ena0:                ; even enemies: a scarab, legs out...
-    !byte %00100100, 0, 0
-    !byte %10111101, 0, 0
-    !byte %01111110, 0, 0
-    !byte %11011011, 0, 0
-    !byte %11011011, 0, 0
-    !byte %01111110, 0, 0
-    !byte %10111101, 0, 0
-    !byte %00100100, 0, 0
-    !fill 40, 0
-spr_ena1:                ; ...and tucked as it scuttles
-    !byte %00100100, 0, 0
-    !byte %00111100, 0, 0
-    !byte %11111111, 0, 0
-    !byte %01011010, 0, 0
-    !byte %01011010, 0, 0
-    !byte %11111111, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00100100, 0, 0
-    !fill 40, 0
-spr_enb0:                ; odd enemies: a scorpion, claws up,
-    !byte %11000011, 0, 0    ; the tail swinging right...
-    !byte %01100110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00011000, 0, 0
-    !byte %00001100, 0, 0
-    !byte %00011110, 0, 0
-    !fill 40, 0
-spr_enb1:                ; ...and left
-    !byte %11000011, 0, 0
-    !byte %01100110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %01111110, 0, 0
-    !byte %00111100, 0, 0
-    !byte %00011000, 0, 0
-    !byte %00110000, 0, 0
-    !byte %01111000, 0, 0
-    !fill 40, 0
+!source "gfx/spr_run.asm"     ; the runner: a bright-eyed ball that bobs
+!source "gfx/spr_shot.asm"    ; the bullet
+!source "gfx/spr_cur.asm"     ; the corner cursor: four brackets
+!source "gfx/spr_sting.asm"   ; the scorpion's venom sting: a drop
+!source "gfx/spr_ena.asm"     ; even enemies: a scarab, legs out / tucked
+!source "gfx/spr_enb.asm"     ; odd enemies: a scorpion, tail right / left
 
 SPR_RUN   = spr_run0 DIV 64
 SPR_SHOT  = spr_shot0 DIV 64
