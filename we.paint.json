@@ -1,0 +1,55 @@
+{
+  "colors": {
+    "c64": {
+      "default": {
+        "background": 0,
+        "d022": 0,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      }
+    }
+  },
+  "exports": {
+    "assets_src/glyph_g.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/glyph_g.asm"
+    },
+    "assets_src/glyph_t.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/glyph_t.asm"
+    },
+    "assets_src/portal_gfx.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/portal_gfx.asm"
+    },
+    "assets_src/spr_cur.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_cur.asm"
+    },
+    "assets_src/spr_ena.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_ena.asm"
+    },
+    "assets_src/spr_enb.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_enb.asm"
+    },
+    "assets_src/spr_run.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_run.asm"
+    },
+    "assets_src/spr_shot.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_shot.asm"
+    },
+    "assets_src/spr_sting.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_sting.asm"
+    },
+    "assets_src/tile_gfx.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/tile_gfx.asm"
+    }
+  }
+}

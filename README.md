@@ -109,5 +109,5 @@ acme -DAUTOPLAY=1 -f cbm -o blessingofra.prg main.asm
   (or Aseprite/LibreSprite)
 - `gfx/*.asm` - generated from `assets_src` by *WarpEngine: Export
   Sprite* / *Export All Sprites*; do not edit them by hand
-- `.warpengine/paint.json` - the project's shared C64 colors for
+- `we.paint.json` - the project's shared C64 colors for
   Paint (background black)
