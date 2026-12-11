@@ -6,6 +6,7 @@
   "site": "https://git.teletypegames.org/games/blessingofra",
   "repo": "https://git.teletypegames.org/games/blessingofra",
   "license": "MIT",
+  "category": "game",
   "version": "2.2.0",
   "web": {
     "params": {
