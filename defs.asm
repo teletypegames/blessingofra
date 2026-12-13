@@ -9,6 +9,8 @@ BORDER  = $d020          ; border color register
 BG      = $d021          ; background color register
 SCREEN  = $0400          ; screen RAM (40x25 chars)
 COLRAM  = $d800          ; color RAM
+COLOFF  = $d4            ; (>COLRAM) - (>SCREEN)
+CLS_COLOR = BLACK        ; clear_screen (acmelib) fills the color RAM with it
 SCRCTL  = $d011          ; control 1: raster msb, y-scroll
 SPR_EN  = $d015          ; sprite enable bits
 SPRX0   = $d000          ; sprite 0 x (x/y pairs go up from here)
@@ -24,6 +26,7 @@ CPUPORT = $01            ; 6510 port: ROM/RAM banking
 CIA1_PA = $dc00          ; CIA1 port A: keyboard columns / joystick 2
 CIA1_PB = $dc01          ; CIA1 port B: keyboard rows / joystick 1
 CIA1_TA = $dc04          ; CIA1 timer A low byte: free-running entropy
+RAND_STIR = CIA1_TA      ; rand8 (acmelib) stirs its LFSR with it
 
 CHARSET = $3800          ; RAM charset: ROM font + the custom tiles
 SPRPTR  = SCREEN + $3f8  ; sprite shape pointers
